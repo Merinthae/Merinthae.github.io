@@ -1,9 +1,9 @@
 ---
 import type { Language } from '@/i18n/config'
-import LanguageSwitcherIcon from '@/assets/icons/language-switcher.svg'
 import ThemeToggleIcon from '@/assets/icons/theme-toggle.svg'
 import { moreLocales, themeConfig } from '@/config'
-import { getNextGlobalLangPath, getNextSupportedLangPath } from '@/i18n/path'
+import { getLangFromPath } from '@/i18n/lang'
+import { getLocalizedPath, getNextGlobalLangPath, getNextSupportedLangPath } from '@/i18n/path'
 
 interface Props {
   supportedLangs: Language[]
@@ -16,6 +16,9 @@ const {
 
 const { supportedLangs } = Astro.props
 const currentPath = Astro.url.pathname
+const currentLang = getLangFromPath(currentPath)
+const langLabel = currentLang === 'ja' ? '日' : currentLang === 'en' ? 'EN' : '中'
+const rssHref = getLocalizedPath('/atom.xml', currentLang)
 
 // Check if there are other languages to switch
 const showLanguageSwitcher = moreLocales.length > 0
@@ -36,13 +39,11 @@ const nextUrl = supportedLangs.length > 0
     <a
       id="language-switcher"
       href={nextUrl}
-      class="aspect-square w-4 c-secondary active:scale-90 hover:c-primary"
+      class="h-5 w-5 inline-flex items-center justify-center c-secondary active:scale-90 hover:c-primary font-semibold font-serif text-3.25 leading-none text-center select-none"
       aria-label="Switch website language"
+      title="切换语言 / Switch language"
     >
-      <LanguageSwitcherIcon
-        aria-hidden="true"
-        fill="currentColor"
-      />
+      <span class="inline-block leading-none">{langLabel}</span>
     </a>
   )}
 
@@ -59,6 +60,19 @@ const nextUrl = supportedLangs.length > 0
       fill="currentColor"
     />
   </button>
+
+  <!-- RSS -->
+  <a
+    id="rss-link"
+    href={rssHref}
+    class="h-5 w-5 inline-flex items-center justify-center c-secondary active:scale-90 hover:c-primary"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="RSS Feed"
+    title="RSS Feed"
+  >
+    <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" fill="currentColor" /></svg>
+  </a>
 </div>
 
 <!-- Theme Toggle Script >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> -->
