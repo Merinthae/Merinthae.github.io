@@ -20,8 +20,6 @@ lang: en
 - Steam：[Merinthae](https://steamcommunity.com/profiles/76561199188888579)
 - WhatsApp：![WhatsApp 二维码](/img/whatsapp.jpg)
 
-## 版权说明
+## Copyright
 
-本站原创内容原则上采用[共享署名—非商业性使用—相同方式共享 4.0 国际版许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)进行许可。以下内容保留所有权利（All Rights Reserved），未经许可禁止转载或摘录：
-
-- 暂无例外文章。
+All original content on this site is protected by copyright. All rights reserved. No part of it may be reproduced or excerpted without prior permission.
