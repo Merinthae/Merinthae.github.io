@@ -26,9 +26,9 @@ const countSuffix = currentLang === 'en' ? ' posts' : currentLang === 'ja' ? ' ä
   <CategoryList categories={categories} lang={currentLang} />
   {[...groups.entries()].map(([name, groupPosts]) => (
     <section class="mb-10.5">
-      <h2 class="mb-5.5 flex items-baseline justify-between border-b border-secondary/15 pb-2 text-5 font-bold c-primary cjk:tracking-wide">
+      <h2 class="mb-5.5 flex items-baseline justify-between border-b border-secondary/15 pb-2 text-4.5 font-bold c-primary cjk:tracking-wide">
         <span>{name}</span>
-        <span class="text-3.5 font-normal c-secondary">{groupPosts.length}{countSuffix}</span>
+        <span class="text-3.25 font-normal c-secondary/60">{groupPosts.length}{countSuffix}</span>
       </h2>
       <PostList posts={groupPosts} lang={currentLang} showCategory={false} />
     </section>
