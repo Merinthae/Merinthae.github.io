@@ -16,3 +16,20 @@ for (const f of FILES) {
   await writeFile(f, Buffer.from(await res.arrayBuffer()))
   console.log('fetched', f)
 }
+
+// Generate standard favicons from Morwen's avatar (binary assets are not in repo)
+{
+  const sharp = (await import('sharp')).default
+  const src = 'public/img/THEMerinthae2.png'
+  for (const [out, size] of [['public/favicon-16x16.png',16],['public/favicon-32x32.png',32],['public/apple-touch-icon.png',180],['public/favicon-192x192.png',192]]) {
+    await sharp(src).resize(size, size).png().toFile(out)
+  }
+  // favicon.ico: PNG-in-ICO container with 16/32/48 entries
+  const pngs = []
+  for (const size of [16,32,48]) pngs.push(await sharp(src).resize(size,size).png().toBuffer())
+  const header = Buffer.alloc(6); header.writeUInt16LE(0,0); header.writeUInt16LE(1,2); header.writeUInt16LE(pngs.length,4)
+  let offset = 6 + 16*pngs.length; const entries=[]
+  pngs.forEach((buf,i)=>{ const e=Buffer.alloc(16); const size=[16,32,48][i]; e[0]=size; e[1]=size; e.writeUInt16LE(1,4); e.writeUInt16LE(32,6); e.writeUInt32LE(buf.length,8); e.writeUInt32LE(offset,12); offset+=buf.length; entries.push(e) })
+  await writeFile('public/favicon.ico', Buffer.concat([header,...entries,...pngs]))
+  console.log('generated favicons')
+}

@@ -30,7 +30,7 @@ const nextUrl = supportedLangs.length > 0
 
 <div
   class:list={[
-  'absolute right-7.25vw top-14.6 flex gap-6 min-[823px]:max-lg:right-[calc(50vw-22rem)]',
+  'absolute right-7.25vw top-14.6 flex items-center gap-2 sm:gap-3.5 min-[823px]:max-lg:right-[calc(50vw-22rem)]',
   'lg:(fixed bottom-[min(10.27rem+1.92vw,12rem)] right-[max(5rem,calc(50vw-35rem))] top-auto w-14rem)',
 ]}
 >
@@ -50,7 +50,7 @@ const nextUrl = supportedLangs.length > 0
   <!-- Theme Toggle -->
   <button
     id="theme-toggle-button"
-    class="aspect-square w-4 c-secondary active:scale-90 hover:c-primary"
+    class="h-5 w-5 inline-flex items-center justify-center c-secondary active:scale-90 hover:c-primary"
     data-light-mode={lightMode}
     data-dark-mode={darkMode}
     aria-label="Switch light/dark theme"

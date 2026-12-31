@@ -6,7 +6,7 @@ lang: ja
 
 欢迎，偶然踏足的好奇者。
 
-![Merinthae](/img/THEMerinthae2.png)
+<img src="/img/THEMerinthae2.png" alt="Merinthae" class="mx-auto block w-36 rounded-full" />
 
 **Merinthae** —— Drawing Circles, Entering Squares。
 
