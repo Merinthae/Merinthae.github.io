@@ -141,7 +141,7 @@ export const themeConfig: ThemeConfig = {
     googleAnalyticsID: '',
     // umami analytics
     // https://cloud.umami.is
-    umamiAnalyticsID: '',
+    umamiAnalyticsID: 'e0c2a311-afd2-4a62-a246-766ff9c21698',
     // folo verification
     // https://folo.is/
     folo: {
