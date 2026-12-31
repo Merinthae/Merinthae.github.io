@@ -195,7 +195,6 @@ const audio = [
 <div id="merinthae-music" transition:persist="merinthae-music">
   <link rel="stylesheet" href="/css/APlayer-1.10.1.min.css" />
   <button id="merinthae-music-toggle" type="button" aria-label="展开或收起播放器">♪</button>
-  <button id="merinthae-music-next" type="button" aria-label="下一首">⏭</button>
   <div id="merinthae-aplayer"></div>
   <script is:inline src="/js/APlayer-1.10.1.min.js"></script>
   <script is:inline define:vars={{ audio }}>
@@ -224,13 +223,8 @@ const audio = [
       document.getElementById('merinthae-music-toggle')?.addEventListener('click', () => {
         ap.setMode(ap.mode === 'mini' ? 'normal' : 'mini')
       })
-      document.getElementById('merinthae-music-next')?.addEventListener('click', () => {
-        const wasPlaying = !ap.audio.paused
-        ap.skipForward()
-        if (wasPlaying) ap.play()
-      })
       // Draggable: press and move the player anywhere, clamped to viewport.
-      // A plain tap (<6px movement) still clicks through to play/toggle/next.
+      // A plain tap (<6px movement) still clicks through to play/toggle.
       const box = document.getElementById('merinthae-music')
       try {
         const saved = JSON.parse(localStorage.getItem('merinthae-music-pos') || 'null')
@@ -293,8 +287,7 @@ const audio = [
   #merinthae-music:active { cursor: grabbing; }
   #merinthae-music .aplayer-list { touch-action: pan-y; cursor: auto; }
   #merinthae-music:has(.aplayer-narrow) { width: 3.5rem; }
-  #merinthae-music-toggle,
-  #merinthae-music-next {
+  #merinthae-music-toggle {
     position: absolute;
     right: -0.55rem;
     z-index: 2;
@@ -309,7 +302,6 @@ const audio = [
     cursor: pointer;
   }
   #merinthae-music-toggle { top: -0.55rem; }
-  #merinthae-music-next { bottom: -0.55rem; font-size: 0.65rem; }
   #merinthae-music .aplayer.aplayer-narrow,
   #merinthae-music .aplayer.aplayer-narrow .aplayer-body,
   #merinthae-music .aplayer.aplayer-narrow .aplayer-pic {
