@@ -109,7 +109,7 @@ const pageImage = postSlug
   // Priority: localStorage theme > default theme > system preference
   function isCurrentDark() {
     const currentTheme = localStorage.getItem('theme')
-    if (currentTheme) {
+    if (currentTheme && currentTheme !== 'auto') {
       return currentTheme === 'dark'
     }
 
