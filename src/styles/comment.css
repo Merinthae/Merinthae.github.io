@@ -250,3 +250,10 @@
 #twikoo .tk-actions button { color: oklch(var(--un-preset-theme-colors-secondary) / .6); }
 #twikoo .tk-actions button:hover { color: oklch(var(--un-preset-theme-colors-primary)); }
 #twikoo .tk-comments-sort svg, #twikoo .tk-action-icon svg, #twikoo .tk-icon svg, #twikoo .tk-actions svg { width: .8rem; height: .8rem; max-width: .8rem; color: oklch(var(--un-preset-theme-colors-secondary) / .7); }
+/* Twikoo 2.0 icon paths touch the viewBox edge (sync arrow tip at x=512/512),
+   so at .8rem the rightmost pixels clip flat vs champhoon's Twikoo 1.7 icons.
+   1px padding with content-box keeps glyph size, insets it from the edge;
+   containers overflow visible so search/refresh and like/dislike/reply
+   render complete with the same right margin. */
+#twikoo .tk-comments-sort svg, #twikoo .tk-action-icon svg, #twikoo .tk-icon svg, #twikoo .tk-actions svg { padding: 1px; box-sizing: content-box; overflow: visible; }
+#twikoo .tk-comments-sort, #twikoo .tk-actions, #twikoo .tk-comments-title, #twikoo .tk-action-link, #twikoo .tk-icon { overflow: visible; }
