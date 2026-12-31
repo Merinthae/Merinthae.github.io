@@ -1,0 +1,263 @@
+---
+// APlayer 1.10.1, self-hosted via scripts/fetch-assets.mjs.
+// Static playlist from Morwen's temporary NetEase playlist NEthing
+// (id 18816890555): VIP/paid and non-external-link songs filtered out
+// on 2026-12-31, 31 of 34 songs kept.
+const audio = [
+  {
+    "name": "Årstiderne Skifter",
+    "artist": "Nik & Jay",
+    "url": "https://music.163.com/song/media/outer/url?id=22304402.mp3",
+    "cover": "https://p1.music.126.net/nyUwF3Q5NBQ2NOxcO1omHg==/895002465032109.jpg?param=100y100"
+  },
+  {
+    "name": "Cédes",
+    "artist": "Rossylo",
+    "url": "https://music.163.com/song/media/outer/url?id=404543937.mp3",
+    "cover": "https://p1.music.126.net/arnc-LmVCxKQhAhPl7R5IQ==/1368891978377884.jpg?param=100y100"
+  },
+  {
+    "name": "When The Light Comes Out (The Shield's Tribute Remix)",
+    "artist": "The Shield",
+    "url": "https://music.163.com/song/media/outer/url?id=32451855.mp3",
+    "cover": "https://p1.music.126.net/lK-dDgUWE26Salju3bmZIw==/2313372464905462.jpg?param=100y100"
+  },
+  {
+    "name": "Flōwers",
+    "artist": "Shing02 / Cradle Orchestra",
+    "url": "https://music.163.com/song/media/outer/url?id=41632486.mp3",
+    "cover": "https://p1.music.126.net/mOdVQ0d9Qcb6VZ9EosMpJg==/6639950721829071.jpg?param=100y100"
+  },
+  {
+    "name": "unfriend shipwreck",
+    "artist": "TheDeysion",
+    "url": "https://music.163.com/song/media/outer/url?id=27859828.mp3",
+    "cover": "https://p2.music.126.net/LIsDdoKD9nldaqbp3DYOQg==/5633897580842580.jpg?param=100y100"
+  },
+  {
+    "name": "我所拥有的时间",
+    "artist": "七八点",
+    "url": "https://music.163.com/song/media/outer/url?id=371266.mp3",
+    "cover": "https://p2.music.126.net/qMr8SprFDhyyeStNWPs9Mg==/81363860471488.jpg?param=100y100"
+  },
+  {
+    "name": "Ore Hell Is Where The Heart Is The Gospel Of Tomas",
+    "artist": "Ordo Rosarius Equilibrio",
+    "url": "https://music.163.com/song/media/outer/url?id=3206457.mp3",
+    "cover": "https://p2.music.126.net/hfHUOInT55qh7-MD5YwaOQ==/1791104441652554.jpg?param=100y100"
+  },
+  {
+    "name": "鸢尾的呼唤",
+    "artist": "基诺",
+    "url": "https://music.163.com/song/media/outer/url?id=35847034.mp3",
+    "cover": "https://p2.music.126.net/SOfbbpspj_Yq0aCOwcvLiw==/3422779698367000.jpg?param=100y100"
+  },
+  {
+    "name": "从巴黎到伦敦",
+    "artist": "基诺",
+    "url": "https://music.163.com/song/media/outer/url?id=28038037.mp3",
+    "cover": "https://p2.music.126.net/P3WZ-r765PGTb2b_nfzXLg==/5648191232016540.jpg?param=100y100"
+  },
+  {
+    "name": "滚 坏女人",
+    "artist": "Yaoanzhu / 16Plive",
+    "url": "https://music.163.com/song/media/outer/url?id=2039888983.mp3",
+    "cover": "https://p2.music.126.net/NzycWkQNx47KtsLyWKCugw==/109951168550355980.jpg?param=100y100"
+  },
+  {
+    "name": "20Night",
+    "artist": "ReeFancy",
+    "url": "https://music.163.com/song/media/outer/url?id=1423303800.mp3",
+    "cover": "https://p2.music.126.net/ud0OHtdhm1p3Yh5KZhFa_Q==/109951164707401379.jpg?param=100y100"
+  },
+  {
+    "name": "我们在世上流浪",
+    "artist": "夏小虎",
+    "url": "https://music.163.com/song/media/outer/url?id=41633177.mp3",
+    "cover": "https://p2.music.126.net/nnqT9yj9D3n-mS98c42MfA==/18168330137599866.jpg?param=100y100"
+  },
+  {
+    "name": "rain（prod.bycon，feat snow）",
+    "artist": "Shining安吉 / SNØW",
+    "url": "https://music.163.com/song/media/outer/url?id=1322041120.mp3",
+    "cover": "https://p2.music.126.net/arSoeP99wSg-0tms-SSXiQ==/109951165631059904.jpg?param=100y100"
+  },
+  {
+    "name": "blueberry part 1",
+    "artist": "Snacs",
+    "url": "https://music.163.com/song/media/outer/url?id=28731405.mp3",
+    "cover": "https://p2.music.126.net/JUlFSTTeCtIL3YNM3w3YSw==/6046214441748625.jpg?param=100y100"
+  },
+  {
+    "name": "Hot Cheese Soup",
+    "artist": "Steven's Life",
+    "url": "https://music.163.com/song/media/outer/url?id=1345709622.mp3",
+    "cover": "https://p2.music.126.net/dPmTPQmMQXLQIgDxaw11eA==/109951163858692130.jpg?param=100y100"
+  },
+  {
+    "name": "你要的爱",
+    "artist": "余佳运",
+    "url": "https://music.163.com/song/media/outer/url?id=1440148185.mp3",
+    "cover": "https://p2.music.126.net/LovAMQsRk5cfyeovshNXxQ==/109951164900454613.jpg?param=100y100"
+  },
+  {
+    "name": "西礼-Between Us（西礼 remix）",
+    "artist": "西礼",
+    "url": "https://music.163.com/song/media/outer/url?id=3371503461.mp3",
+    "cover": "https://p2.music.126.net/QwJjIifkjtNhF4TXYxghsw==/109951167740321185.jpg?param=100y100"
+  },
+  {
+    "name": "送别",
+    "artist": "王三溥",
+    "url": "https://music.163.com/song/media/outer/url?id=156261.mp3",
+    "cover": "https://p2.music.126.net/mXpLPo_J5RBLzRqQLBx6tA==/51677046517792.jpg?param=100y100"
+  },
+  {
+    "name": "你的眼神(type beat氛围)",
+    "artist": "陸禄鹿 / Dear(挚爱)",
+    "url": "https://music.163.com/song/media/outer/url?id=3394831732.mp3",
+    "cover": "https://p2.music.126.net/DRbY916u0mB5RdN7fRw-lQ==/109951173408089348.jpg?param=100y100"
+  },
+  {
+    "name": "枫叶城（The City of Maple Leaf ）",
+    "artist": "杨昊昆",
+    "url": "https://music.163.com/song/media/outer/url?id=1377766050.mp3",
+    "cover": "https://p2.music.126.net/w_Pc58GVYaktnYnRiGHB_Q==/109951164211475354.jpg?param=100y100"
+  },
+  {
+    "name": "悱",
+    "artist": "舒窈",
+    "url": "https://music.163.com/song/media/outer/url?id=3372259431.mp3",
+    "cover": "https://p2.music.126.net/BgJmDcu1TCK8S4_fLMAN8A==/109951173093044771.jpg?param=100y100"
+  },
+  {
+    "name": "薄荷",
+    "artist": "Hayrul海力 / 董唧唧 / 马王HorseKing",
+    "url": "https://music.163.com/song/media/outer/url?id=2077489857.mp3",
+    "cover": "https://p2.music.126.net/Tx9ILFTEV5MElc11LptZBg==/109951168877367961.jpg?param=100y100"
+  },
+  {
+    "name": "Left Me On Read",
+    "artist": "Jason Kramer / DynX",
+    "url": "https://music.163.com/song/media/outer/url?id=2758420653.mp3",
+    "cover": "https://p2.music.126.net/wn6gBd1XRTcUQXX9cCEqGw==/109951172237289546.jpg?param=100y100"
+  },
+  {
+    "name": "Neon Love",
+    "artist": "Vanished",
+    "url": "https://music.163.com/song/media/outer/url?id=1897892070.mp3",
+    "cover": "https://p2.music.126.net/JPSjMWq-_rW93IUstoPHow==/109951166656022306.jpg?param=100y100"
+  },
+  {
+    "name": "Want You",
+    "artist": "Vanished",
+    "url": "https://music.163.com/song/media/outer/url?id=1998696443.mp3",
+    "cover": "https://p2.music.126.net/JanbUtIsuZdJm0Q-lFuWdQ==/109951168055826442.jpg?param=100y100"
+  },
+  {
+    "name": "E.D. Chapter I",
+    "artist": "AndrXme7a",
+    "url": "https://music.163.com/song/media/outer/url?id=2739149591.mp3",
+    "cover": "https://p2.music.126.net/YDYi3uAa1rGtMzDEGAYnXg==/109951171917704385.jpg?param=100y100"
+  },
+  {
+    "name": "Your Bravest Fight",
+    "artist": "From Your Balcony",
+    "url": "https://music.163.com/song/media/outer/url?id=29809062.mp3",
+    "cover": "https://p2.music.126.net/xKI8iy2Ml9O4-RlIrFbmag==/2531075769527567.jpg?param=100y100"
+  },
+  {
+    "name": "Fryderyk Chopin: Piano Sonata No. 3 in B minor, Op. 58 - III. Largo",
+    "artist": "Shura Cherkassky",
+    "url": "https://music.163.com/song/media/outer/url?id=29017640.mp3",
+    "cover": "https://p2.music.126.net/PWgi9R6voLbmsNsMGQ_IjQ==/6625657069093867.jpg?param=100y100"
+  },
+  {
+    "name": "The Truth That You Leave",
+    "artist": "Pianoboy高至豪",
+    "url": "https://music.163.com/song/media/outer/url?id=31514884.mp3",
+    "cover": "https://p2.music.126.net/-Xzell-ZHqyum6c1jIVLig==/109951167208222746.jpg?param=100y100"
+  },
+  {
+    "name": "A smile that I would never see again",
+    "artist": "Kitti Kuremanee",
+    "url": "https://music.163.com/song/media/outer/url?id=1625515.mp3",
+    "cover": "https://p2.music.126.net/UWSKMO96-nqAn-l1BGX9SQ==/893902953435039.jpg?param=100y100"
+  },
+  {
+    "name": "Christmas in the 13th Month",
+    "artist": "SoundTeMP",
+    "url": "https://music.163.com/song/media/outer/url?id=5405240.mp3",
+    "cover": "https://p2.music.126.net/gb82AsZ5a-hRvtal7rX2dA==/18956679974500190.jpg?param=100y100"
+  }
+]
+---
+<div id="merinthae-music" transition:persist="merinthae-music">
+  <link rel="stylesheet" href="/css/APlayer-1.10.1.min.css" />
+  <div id="merinthae-aplayer"></div>
+  <script is:inline src="/js/APlayer-1.10.1.min.js"></script>
+  <script is:inline define:vars={{ audio }}>
+    if (!window.__merinthaePlayer && window.APlayer) {
+      const ap = new window.APlayer({
+        container: document.getElementById('merinthae-aplayer'),
+        autoplay: false,
+        preload: 'none',
+        loop: 'all',
+        order: 'list',
+        volume: 0.7,
+        mutex: true,
+        listFolded: true,
+        listMaxHeight: 240,
+        theme: '#2e6e68',
+        audio,
+      })
+      // If a track later delists / turns VIP, skip instead of freezing.
+      let skipping = false
+      ap.audio.addEventListener('error', () => {
+        if (skipping) return
+        skipping = true
+        setTimeout(() => { ap.skipForward(); ap.play(); skipping = false }, 800)
+      })
+      window.__merinthaePlayer = ap
+    }
+  </script>
+</div>
+<style is:global>
+  #merinthae-music {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 90;
+    width: min(21rem, calc(100vw - 2rem));
+    font-family: inherit;
+  }
+  #merinthae-music .aplayer {
+    margin: 0;
+    border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.18);
+    border-radius: 0.5rem;
+    background: oklch(var(--un-preset-theme-colors-background) / 0.96);
+    color: oklch(var(--un-preset-theme-colors-secondary));
+    box-shadow: 0 0.5rem 1.5rem oklch(var(--un-preset-theme-colors-secondary) / 0.14);
+    font-family: inherit;
+    backdrop-filter: blur(8px);
+  }
+  #merinthae-music .aplayer .aplayer-info .aplayer-music .aplayer-title,
+  #merinthae-music .aplayer .aplayer-list ol li {
+    color: oklch(var(--un-preset-theme-colors-secondary));
+  }
+  #merinthae-music .aplayer .aplayer-info .aplayer-music .aplayer-author,
+  #merinthae-music .aplayer .aplayer-info .aplayer-controller .aplayer-time,
+  #merinthae-music .aplayer .aplayer-list ol li .aplayer-list-author {
+    color: oklch(var(--un-preset-theme-colors-secondary) / 0.55);
+  }
+  #merinthae-music .aplayer .aplayer-list ol li:hover,
+  #merinthae-music .aplayer .aplayer-list ol li.aplayer-list-light {
+    background: oklch(var(--un-preset-theme-colors-primary) / 0.08);
+  }
+  #merinthae-music .aplayer .aplayer-list ol li {
+    border-top-color: oklch(var(--un-preset-theme-colors-secondary) / 0.1);
+  }
+  @media (max-width: 640px) {
+    #merinthae-music { left: 0.75rem; bottom: 0.75rem; width: min(18rem, calc(100vw - 1.5rem)); }
+  }
+</style>
