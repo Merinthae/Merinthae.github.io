@@ -49,11 +49,8 @@ const SubtitleTag = isPost ? 'div' : 'h2'
     <SubtitleTag
       class:list={[
         'text-3.5 c-secondary font-navbar lg:text-4',
-        isPost
-        ? `op-0 lg:op-100`
-        : 'w-75% lg:w-full',
+        'w-75% lg:w-full',
       ]}
-      aria-hidden={isPost}
     >
       {headerSubtitle}
     </SubtitleTag>

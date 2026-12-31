@@ -11,6 +11,7 @@ import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
 import Layout from '@/layouts/Layout.astro'
 import { checkPostSlugDuplication } from '@/utils/content'
+import { getLocalizedPath } from '@/i18n/path'
 import { getPostDescription } from '@/utils/description'
 
 export async function getStaticPaths() {
@@ -112,6 +113,8 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
         date={post.data.published}
         updatedDate={post.data.updated}
         minutes={remarkPluginFrontmatter.minutes}
+        category={post.data.category || '未分类'}
+        categoryHref={getLocalizedPath(`/categories/${post.data.category || '未分类'}/`, currentLang)}
       />
     </div>
     <!-- TOC -->

@@ -11,9 +11,10 @@ export interface Props {
   posts: Post[]
   lang: Language
   pinned?: boolean
+  showCategory?: boolean
 }
 
-const { posts, lang, pinned = false } = Astro.props
+const { posts, lang, pinned = false, showCategory = true } = Astro.props
 const isHome = isHomePage(Astro.url.pathname)
 ---
 
@@ -60,7 +61,7 @@ const isHome = isHomePage(Astro.url.pathname)
           <PostDate
             date={post.data.published}
             minutes={post.remarkPluginFrontmatter.minutes}
-            category={post.data.category || '未分类'}
+            category={showCategory ? (post.data.category || '未分类') : undefined}
             categoryHref={getLocalizedPath(`/categories/${post.data.category || '未分类'}/`, lang)}
           />
         </div>
@@ -70,7 +71,7 @@ const isHome = isHomePage(Astro.url.pathname)
           <PostDate
             date={post.data.published}
             minutes={post.remarkPluginFrontmatter.minutes}
-            category={post.data.category || '未分类'}
+            category={showCategory ? (post.data.category || '未分类') : undefined}
             categoryHref={getLocalizedPath(`/categories/${post.data.category || '未分类'}/`, lang)}
           />
         </div>

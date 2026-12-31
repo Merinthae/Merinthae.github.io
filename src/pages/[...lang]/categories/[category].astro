@@ -20,16 +20,11 @@ const currentLang = getLangFromLocale(Astro.currentLocale)
 const all = await getPosts(currentLang)
 const posts = all.filter(p => (p.data.category || '未分类') === category)
 const categories = [...new Set(all.map(p => p.data.category || '未分类'))]
-const countSuffix = currentLang === 'en' ? ' posts' : currentLang === 'ja' ? ' 件' : ' 篇'
 ---
 <Layout>
   <div class="uno-decorative-line" />
   <CategoryList categories={categories} currentCategory={category} lang={currentLang} />
   <section class="mb-10.5">
-    <h2 class="mb-5.5 text-5 font-bold c-primary cjk:tracking-wide">
-      {category}
-      <span class="ml-2 text-3.5 font-normal c-secondary">{posts.length}{countSuffix}</span>
-    </h2>
-    <PostList posts={posts} lang={currentLang} />
+    <PostList posts={posts} lang={currentLang} showCategory={false} />
   </section>
 </Layout>
