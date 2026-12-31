@@ -60,14 +60,14 @@ const socialLinks = links.map(({ name, url }) => {
     alt="Moe Counter booru-helltaker"
     class="h-12.5 max-w-full mb-0.5 object-contain w-auto block"
   />
-  <p>
+  <div class="mb-2.5 mt-2.5">
     {socialLinks.map((link, index) => (
       <>
-        <a class="highlight-hover py-0.8 transition-colors after:bottom-0.35em hover:c-primary" {...link}>{link.name}</a>
+        <a class="highlight-hover pt-0.8 transition-colors after:bottom-0.35em hover:c-primary" {...link}>{link.name}</a>
         {index < socialLinks.length - 1 && ' / '}
       </>
     ))}
-  </p>
+  </div>
 
   <p>
     © {year} <a class="highlight-hover py-0.8 transition-colors after:bottom-0.35em hover:c-primary" href={getLocalizedPath('/', currentLang)}>{author}</a>

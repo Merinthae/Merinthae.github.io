@@ -33,7 +33,7 @@ const isHome = isHomePage(Astro.url.pathname)
           <a
             class:list={[
               'cjk:tracking-wide',
-              isHome ? 'lg:font-medium lg:text-4.5' : '',
+              isHome ? 'lg:font-bold lg:text-5.5' : '',
             ]}
             href={getPostPath(slug, lang, post.data.published)}
             transition:name={`post-${slug}${lang ? `-${lang}` : ''}`}

@@ -81,7 +81,7 @@ function formatDate(date: Date, format: DateFormat) {
 <!-- category -->
 {category && (
   <>
-    <span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
+    {" "}<span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
     <span class="ml-1.5">
       <a href={categoryHref} class="hover:c-primary transition-colors no-heti no-underline text-inherit">{category}</a>
     </span>
@@ -89,7 +89,7 @@ function formatDate(date: Date, format: DateFormat) {
 )}
 
 <!-- reading time -->
-<span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
+{" "}<span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
 <span class="ml-1.5">
   {minutesLabel}
 </span>
