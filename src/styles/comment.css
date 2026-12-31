@@ -238,3 +238,5 @@
    Only the memorial line stays centered. */
 .guest-book-intro p { text-align: left; }
 .guest-book-intro p.guest-book-memorial { text-align: center; }
+/* Safety: never let Twikoo action/emoji svg blow up if its injected CSS is late */
+#twikoo .tk-submit-action-icon svg, #twikoo .tk-action-icon svg, #twikoo .tk-icon svg { width: 1.25rem; height: 1.25rem; max-width: 1.25rem; }

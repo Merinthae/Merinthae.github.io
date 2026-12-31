@@ -46,6 +46,37 @@ declare const twikoo: any
 
 let twikooObserver: IntersectionObserver | null = null
 let twikooWrapper: HTMLElement | null = null
+// Twikoo all.min.js injects its own CSS as <style data-twikoo> in <head> once,
+// when the script first executes. Astro ClientRouter swaps <head> on in-site
+// navigation, dropping that style, and the identical external script is not
+// re-executed — so the form renders unstyled (huge emoji svg, broken inputs)
+// until a full refresh. Preserve/re-inject the captured CSS on every swap.
+let twikooInjectedCSS = ''
+
+function ensureTwikooCSS() {
+  const existing = document.querySelector('style[data-twikoo]')
+  if (existing) {
+    twikooInjectedCSS = existing.textContent ?? twikooInjectedCSS
+    return
+  }
+  if (twikooInjectedCSS) {
+    const style = document.createElement('style')
+    style.setAttribute('data-twikoo', '')
+    style.textContent = twikooInjectedCSS
+    document.head.appendChild(style)
+  }
+}
+
+document.addEventListener('astro:before-swap', (event: any) => {
+  ensureTwikooCSS()
+  const newDoc = event?.newDocument as Document | undefined
+  if (newDoc && twikooInjectedCSS && !newDoc.querySelector('style[data-twikoo]')) {
+    const style = newDoc.createElement('style')
+    style.setAttribute('data-twikoo', '')
+    style.textContent = twikooInjectedCSS
+    newDoc.head.appendChild(style)
+  }
+})
 
 function setupTwikoo() {
   const twikooWrapper = document.getElementById('twikoo-wrapper')
@@ -72,6 +103,7 @@ function setupTwikoo() {
 
 // Lazy load Twikoo when the wrapper enters viewport
 function lazySetupTwikoo() {
+  ensureTwikooCSS()
   twikooWrapper = document.getElementById('twikoo-wrapper')
   if (!twikooWrapper || !twikooWrapper.dataset.config) {
     return
