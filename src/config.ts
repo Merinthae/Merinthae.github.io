@@ -4,11 +4,11 @@ export const themeConfig: ThemeConfig = {
   // SITE INFORMATION >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> START
   site: {
     // site title
-    title: 'Weaver of the Dark',
+    title: '织夜手记',
     // site subtitle
-    subtitle: '与自己的倒影对弈 每一步都是谜底',
+    subtitle: 'Drawing Circles, Entering Squares',
     // site description
-    description: '与自己的倒影对弈 每一步都是谜底',
+    description: 'Drawing Circles, Entering Squares',
     // use i18n title/subtitle/description from src/i18n/ui.ts instead of static ones above
     i18nTitle: true, // true | false
     // author name

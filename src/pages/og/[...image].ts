@@ -8,9 +8,9 @@ const posts = await getCollection('posts')
 
 // Create slug-to-metadata lookup object for blog posts
 const pages = {
-  'site/zh': { title: 'Weaver of the Dark', description: 'Mending Broken Shadows' },
-  'site/ja': { title: 'Weaver of the Dark', description: 'Mending Broken Shadows' },
-  'site/en': { title: 'Weaver of the Dark', description: 'Mending Broken Shadows' },
+  'site/zh': { title: '织夜手记', description: 'Drawing Circles, Entering Squares' },
+  'site/ja': { title: '夜を織る者ノ円方記', description: '自らの倒影と対弈し、一歩一歩が答え' },
+  'site/en': { title: 'Weaver of the Dark', description: '与自己的倒影对弈 每一步都是谜底' },
   ...Object.fromEntries(
   posts.map((post: CollectionEntry<'posts'>) => [
     post.id,
