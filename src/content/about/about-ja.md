@@ -2,11 +2,11 @@
 lang: ja
 ---
 
-<blockquote><div class="font-title">In the vastness of space and the immensity of time, it is a joy to share a planet and an epoch with you.</div><div class="font-title text-right">Carl Edward Sagan</div></blockquote>
+<blockquote><div class="font-title">In the vastness of space and the immensity of time, it is a joy to share a planet and an epoch with you.</div><div class="font-title" style="text-align:right">Carl Edward Sagan</div></blockquote>
 
 欢迎，偶然踏足的好奇者。
 
-<img src="/img/THEMerinthae2.png" alt="Merinthae" class="mx-auto block w-36 rounded-full" />
+<img src="/img/THEMerinthae2.png" alt="Merinthae" style="display:block;width:9rem;height:9rem;object-fit:cover;border-radius:9999px;margin-left:auto;margin-right:auto" />
 
 **Merinthae** —— Drawing Circles, Entering Squares。
 

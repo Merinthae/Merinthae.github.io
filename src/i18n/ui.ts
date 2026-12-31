@@ -63,10 +63,10 @@ export const ui: Record<Language, Translation> = {
     description: 'Retypesetは、日本語では「再組版」と呼ばれる、Astroフレームワークをベースにした静的ブログテーマです。活版印字からデザインのインスピレーションを得て、新しい視覚的な規範を確立し、すべてのページのレイアウトを再構成することで、紙の書籍のような読書体験を提供し、版面の美しさを蘇らせます。見るものすべてが細部にこだわり、限られたスペースの中に優雅さを表現しています。',
     posts: '記事',
     tags: 'タグ',
-    about: '概要',
+    about: 'アバウト',
     toc: '目次',
     categories: 'カテゴリ',
-    guestbook: 'ゲストブック',
+    guestbook: '掲示板',
   },
   'ko': {
     title: '재조판',
