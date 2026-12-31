@@ -109,3 +109,15 @@
 @font-face{font-family:"EarlySummer";src: url("/fonts/EarlySummer-VF-Split/714b459658a7321ceeb1e1386ce165c2.woff2")format("woff2-variations");font-display:swap;font-weight:400 700;unicode-range:U+B7;}
 @font-face{font-family:"EarlySummer";src: url("/fonts/EarlySummer-VF-Split/298d96ea561e419a4104bc9fc18499ce.woff2")format("woff2-variations");font-display:swap;font-weight:400 700;unicode-range:U+61-7E;}
 @font-face{font-family:"EarlySummer";src: url("/fonts/EarlySummer-VF-Split/f612c78a5544ff2dd3e8296ac3e58344.woff2")format("woff2-variations");font-display:swap;font-weight:400 700;unicode-range:U+20-60;}
+
+/* Noto Serif / SC / JP (champhoon body stack; files via fetch-assets) */
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-400.woff2")format("woff2");font-display:swap;font-weight:400;font-style:normal;}
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-400-italic.woff2")format("woff2");font-display:swap;font-weight:400;font-style:italic;}
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-700.woff2")format("woff2");font-display:swap;font-weight:700;font-style:normal;}
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-700-italic.woff2")format("woff2");font-display:swap;font-weight:700;font-style:italic;}
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-ext-400.woff2")format("woff2");font-display:swap;font-weight:400;font-style:normal;}
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-ext-400-italic.woff2")format("woff2");font-display:swap;font-weight:400;font-style:italic;}
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-ext-700.woff2")format("woff2");font-display:swap;font-weight:700;font-style:normal;}
+@font-face{font-family:"Noto Serif";src:url("/fonts/NotoSerif-latin-ext-700-italic.woff2")format("woff2");font-display:swap;font-weight:700;font-style:italic;}
+@font-face{font-family:"Noto Serif SC";src:url("/fonts/NotoSerifSC-400.woff2")format("woff2");font-display:swap;font-weight:400;font-style:normal;}
+@font-face{font-family:"Noto Serif SC";src:url("/fonts/NotoSerifSC-700.woff2")format("woff2");font-display:swap;font-weight:700;font-style:normal;}

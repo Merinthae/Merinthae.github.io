@@ -89,3 +89,9 @@ html.dark .code-copy-button.copied {
 .code-copy-button.copied .icon-check {
   --at-apply: 'op-100';
 }
+
+/* Chinese pages only (Morwen): body font like champhoon zh — Latin Noto Serif,
+   hanzi Noto Serif SC. ja/en keep the original STIX + EarlySummer stack. */
+html[lang^='zh'].font-serif, html[lang^='zh'] .heti {
+  font-family: 'Noto Serif', 'Noto Serif SC', 'Noto Serif JP', 'EarlySummer', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+}

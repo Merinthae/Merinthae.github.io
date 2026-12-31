@@ -143,7 +143,41 @@ function cleanupTwikoo() {
 
 
 // Placeholder + avatar fallback to match champhoon
+// Twikoo 2.0.23 ships only zh/en UI strings; lang:'ja' falls back to English
+// (why champhoon's ja guestbook is English). Morwen wants Japanese UI on ja
+// pages, so translate the known UI strings in place. Placeholder stays English.
+const JA_UI: Record<string, string> = {
+  Nickname: 'ニックネーム', Email: 'メール', Website: 'ウェブサイト',
+  Optional: '任意', Required: '必須', Preview: 'プレビュー', Send: '送信',
+  Cancel: 'キャンセル', Newest: '新着順', Oldest: '古い順', Popular: '人気順',
+  'No comment': 'コメントはまだありません', Admin: '管理人', Reply: '返信',
+  Pinned: '固定', Pending: '審査中', 'Read more': '続きを読む', Collapse: '折りたたむ',
+  'Load more': 'もっと見る', Search: '検索', 'Just now': 'たった今',
+}
+function translateTwikooJa() {
+  if (!location.pathname.startsWith('/ja/')) return
+  const root = document.getElementById('twikoo')
+  if (!root) return
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  let node: Node | null
+  while ((node = walker.nextNode())) {
+    const t = node.textContent ?? ''
+    const trimmed = t.trim()
+    if (JA_UI[trimmed]) node.textContent = t.replace(trimmed, JA_UI[trimmed])
+    else if (/^\d+ comments$/.test(trimmed)) node.textContent = t.replace('comments', '件のコメント')
+    else if (/^\d+ (days|hours|minutes|seconds) ago$/.test(trimmed)) {
+      node.textContent = t.replace('days ago', '日前').replace('hours ago', '時間前')
+        .replace('minutes ago', '分前').replace('seconds ago', '秒前')
+    }
+  }
+  root.querySelectorAll('input[placeholder]').forEach((el) => {
+    const input = el as HTMLInputElement
+    if (input.placeholder === 'Search comments') input.placeholder = 'コメントを検索'
+  })
+}
+
 function patchTwikoo() {
+  translateTwikooJa()
   document.querySelectorAll('#twikoo textarea').forEach((el) => {
   })
   document.querySelectorAll('#twikoo .tk-avatar-img, #twikoo img.tk-avatar').forEach((img) => {
