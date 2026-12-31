@@ -3,6 +3,7 @@ import CategoryList from '@/components/CategoryList.astro'
 import PostList from '@/components/PostList.astro'
 import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { ui } from '@/i18n/ui'
 import Layout from '@/layouts/Layout.astro'
 import { getPosts } from '@/utils/content'
 
@@ -21,14 +22,14 @@ for (const p of posts) {
 const categories = [...groups.keys()]
 const countSuffix = currentLang === 'en' ? ' posts' : currentLang === 'ja' ? ' 件' : ' 篇'
 ---
-<Layout>
+<Layout pageTitle={ui[currentLang].categories}>
   <div class="uno-decorative-line" />
   <CategoryList categories={categories} lang={currentLang} />
   {[...groups.entries()].map(([name, groupPosts]) => (
-    <section class="mb-10.5">
-      <h2 class="mb-5.5 flex items-baseline justify-between border-b border-secondary/15 pb-2 text-4.5 font-bold c-primary cjk:tracking-wide">
+    <section class="mb-10">
+      <h2 class="mb-4 flex items-center justify-between border-b border-secondary/15 pb-2 text-4.5 font-semibold c-primary cjk:tracking-wide">
         <span>{name}</span>
-        <span class="text-3.25 font-normal c-secondary/60">{groupPosts.length}{countSuffix}</span>
+        <span class="text-3.2 font-normal c-secondary/60">{groupPosts.length}{countSuffix}</span>
       </h2>
       <PostList posts={groupPosts} lang={currentLang} showCategory={false} />
     </section>

@@ -18,7 +18,7 @@ const { currentLang } = getPageInfo(Astro.url.pathname)
 const minutesLabel = currentLang === 'en' ? `${minutes} min` : currentLang === 'ja' ? `${minutes} 分` : `${minutes} 分钟`
 const { dateFormat: format } = themeConfig.global
 const isPost = isPostPage(Astro.url.pathname)
-const timeSpacingClass = isPost ? 'ml-1.75' : 'ml-1.5'
+const timeSpacingClass = isPost ? 'ml-1.75' : 'ml-1.75'
 
 function formatDate(date: Date, format: DateFormat) {
   if (format === 'YYYY-MM-DD') {
@@ -81,15 +81,15 @@ function formatDate(date: Date, format: DateFormat) {
 <!-- category -->
 {category && (
   <>
-    {" "}<span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
-    <span class="ml-1.5">
+    {" "}<span class="ml-1.75 select-none text-secondary/35" aria-hidden="true">/</span>
+    <span class="ml-1.75">
       <a href={categoryHref} class="hover:c-primary transition-colors no-heti no-underline text-inherit">{category}</a>
     </span>
   </>
 )}
 
 <!-- reading time -->
-{" "}<span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
-<span class="ml-1.5">
+{" "}<span class="ml-1.75 select-none text-secondary/35" aria-hidden="true">/</span>
+<span class="ml-1.75">
   {minutesLabel}
 </span>

@@ -4,14 +4,13 @@ import type { Language } from '@/i18n/config'
 import { getCollection, render } from 'astro:content'
 import Comment from '@/components/Comment/Index.astro'
 import PostDate from '@/components/PostDate.astro'
-import TagList from '@/components/TagList.astro'
 import BackButton from '@/components/Widgets/BackButton.astro'
 import TOC from '@/components/Widgets/TOC.astro'
 import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
 import Layout from '@/layouts/Layout.astro'
 import { checkPostSlugDuplication } from '@/utils/content'
-import { getLocalizedPath } from '@/i18n/path'
+import { getLocalizedPath, getTagPath } from '@/i18n/path'
 import { getPostDescription } from '@/utils/description'
 
 export async function getStaticPaths() {
@@ -127,10 +126,16 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
       <!-- Tag List -->
       {post.data.tags?.length > 0 && (
         <div class="mt-12.6 uno-decorative-line" />
-        <TagList
-          tags={post.data.tags}
-          lang={currentLang}
-        />
+        <div class="c-primary block font-time mb-10.5" id="post-tags">
+          {post.data.tags.map((tag, index) => (
+            <>
+              {index > 0 && <span class="ml-1.75 select-none text-secondary/35" aria-hidden="true">/</span>}
+              <span class={index > 0 ? 'ml-1.75' : undefined}>
+                <a href={getTagPath(tag, currentLang)} class="hover:c-primary transition-colors no-heti no-underline text-inherit">{tag} </a>
+              </span>
+            </>
+          ))}
+        </div>
       )}
       <!-- Comment -->
       <Comment />

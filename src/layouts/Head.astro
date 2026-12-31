@@ -7,12 +7,13 @@ import { getPageInfo } from '@/utils/page'
 
 interface Props {
   postTitle?: string
+  pageTitle?: string
   postDescription?: string
   postSlug?: string
 }
 
 // Props and Language
-const { postTitle, postDescription, postSlug } = Astro.props
+const { postTitle, pageTitle, postDescription, postSlug } = Astro.props
 const { currentLang } = getPageInfo(Astro.url.pathname)
 const currentUI = ui[currentLang as keyof typeof ui] ?? {}
 const lang = currentLang === defaultLocale ? '' : `${currentLang}/`
@@ -32,7 +33,7 @@ const siteSubtitle = i18nTitle ? currentUI.subtitle : subtitle
 const siteDescription = i18nTitle ? currentUI.description : description
 
 // Page Metadata
-const pageTitle = postTitle ? `${postTitle} | ${siteTitle}` : `${siteTitle} - ${siteSubtitle}`
+const pageTitleText = postTitle ? `${postTitle} | ${siteTitle}` : pageTitle ? `${pageTitle} | ${siteTitle}` : `${siteTitle} - ${siteSubtitle}`
 const pageDescription = postDescription || siteDescription
 const pageImage = postSlug
   ? new URL(`${base}/og/${postSlug}.png`, Astro.url.origin)
@@ -47,7 +48,7 @@ const pageImage = postSlug
 <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32x32.png?v=2`} />
 <link rel="icon" type="image/png" sizes="16x16" href={`${base}/favicon-16x16.png?v=2`} />
 <link rel="apple-touch-icon" sizes="180x180" href={`${base}/apple-touch-icon.png?v=2`} />
-<title>{pageTitle}</title>
+<title>{pageTitleText}</title>
 <meta name="description" content={pageDescription} />
 <meta name="author" content={author} />
 <meta name="generator" content={Astro.generator} />
@@ -77,7 +78,7 @@ const pageImage = postSlug
 <!-- Open Graph -->
 <meta property="og:type" content={postTitle ? 'article' : 'website'} />
 <meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={pageTitle} />
+<meta property="og:title" content={pageTitleText} />
 <meta property="og:description" content={pageDescription} />
 <meta property="og:image" content={pageImage} />
 <meta name="twitter:card" content="summary_large_image" />

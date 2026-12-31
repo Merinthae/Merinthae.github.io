@@ -21,10 +21,10 @@ const all = await getPosts(currentLang)
 const posts = all.filter(p => (p.data.category || '未分类') === category)
 const categories = [...new Set(all.map(p => p.data.category || '未分类'))]
 ---
-<Layout>
+<Layout pageTitle={category}>
   <div class="uno-decorative-line" />
   <CategoryList categories={categories} currentCategory={category} lang={currentLang} />
-  <section class="mb-10.5">
+  <section class="mb-10">
     <PostList posts={posts} lang={currentLang} showCategory={false} />
   </section>
 </Layout>
