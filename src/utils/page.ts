@@ -31,7 +31,13 @@ export function isHomePage(path: string) {
 }
 
 export function isPostPage(path: string) {
-  return matchPageType(path, 'posts')
+  if (matchPageType(path, 'posts'))
+    return true
+  // Date-based post URLs: /YYYY/MM/DD/slug/ (optionally lang-prefixed)
+  const normalized = path.replace(/^\/|\/$/g, '')
+  const segments = normalized.split('/')
+  const rest = (moreLocales as readonly string[]).includes(segments[0]) ? segments.slice(1) : segments
+  return rest.length === 4 && /^\d{4}$/.test(rest[0]) && /^\d{2}$/.test(rest[1]) && /^\d{2}$/.test(rest[2])
 }
 
 export function isTagPage(path: string) {

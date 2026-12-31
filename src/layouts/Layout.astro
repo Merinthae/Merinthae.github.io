@@ -39,7 +39,7 @@ const MarginBottom = isPost && themeConfig.comment.enabled
   lang={Astro.currentLocale}
   class:list={[
     fontStyle,
-    isPost ? 'scroll-smooth' : '',
+    'scroll-smooth',
   ]}
 >
   <Head {postTitle} {postDescription} {postSlug} />

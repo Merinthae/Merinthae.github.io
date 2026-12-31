@@ -1,29 +1,36 @@
 ---
-import { getCollection } from 'astro:content'
-import { allLocales, defaultLocale } from '@/config'
+import CategoryList from '@/components/CategoryList.astro'
+import PostList from '@/components/PostList.astro'
+import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
 import Layout from '@/layouts/Layout.astro'
+import { getPosts } from '@/utils/content'
 
 export async function getStaticPaths() {
   return allLocales.map(lang => ({ params: { lang: getLangRouteParam(lang) } }))
 }
 const currentLang = getLangFromLocale(Astro.currentLocale)
-const posts = (await getCollection('posts')).filter(p => !p.data.draft && (p.data.lang === currentLang || p.data.lang === ''))
-const counts = new Map<string, number>()
+const posts = await getPosts(currentLang)
+const groups = new Map<string, typeof posts>()
 for (const p of posts) {
   const c = p.data.category || '未分类'
-  counts.set(c, (counts.get(c) ?? 0) + 1)
+  if (!groups.has(c))
+    groups.set(c, [])
+  groups.get(c)!.push(p)
 }
-const prefix = currentLang === defaultLocale ? '' : `/${currentLang}`
+const categories = [...groups.keys()]
+const countSuffix = currentLang === 'en' ? ' posts' : currentLang === 'ja' ? ' 件' : ' 篇'
 ---
 <Layout>
   <div class="uno-decorative-line" />
-  <ul>
-    {[...counts.entries()].map(([name, count]) => (
-      <li class="mb-5.5">
-        <a class="cjk:tracking-wide hover:c-primary" href={`${prefix}/categories/${name}/`}>{name}</a>
-        <span class="ml-2 text-3.5 opacity-70">{count}</span>
-      </li>
-    ))}
-  </ul>
+  <CategoryList categories={categories} lang={currentLang} />
+  {[...groups.entries()].map(([name, groupPosts]) => (
+    <section class="mb-10.5">
+      <h2 class="mb-5.5 text-5 font-bold c-primary cjk:tracking-wide">
+        {name}
+        <span class="ml-2 text-3.5 font-normal c-secondary">{groupPosts.length}{countSuffix}</span>
+      </h2>
+      <PostList posts={groupPosts} lang={currentLang} />
+    </section>
+  ))}
 </Layout>
