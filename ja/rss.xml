@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="/feeds/rss-style.xsl" type="text/xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>夜を織る者ノ円方記</title>
+        <link>https://www.merinthae.com/ja/</link>
+        <description>自らの倒影と対弈し、一歩一歩が答え</description>
+        <lastBuildDate>Thu, 31 Dec 2026 15:08:41 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>Astro-Theme-Retypeset with Feed for Node.js</generator>
+        <language>ja</language>
+        <copyright>Copyright © 2026 Merinthae</copyright>
+        <atom:link href="https://www.merinthae.com/ja/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[dskfjasdgh]]></title>
+            <link>https://www.merinthae.com/ja/posts/dskfjasdgh/</link>
+            <guid isPermaLink="false">https://www.merinthae.com/ja/posts/dskfjasdgh/</guid>
+            <pubDate>Wed, 19 Feb 2025 00:00:00 GMT</pubDate>
+            <author>Merinthae</author>
+        </item>
+        <item>
+            <title><![CDATA[jsdghdskagjad测试kljsdg]]></title>
+            <link>https://www.merinthae.com/ja/posts/jsdghdskagjad%E6%B5%8B%E8%AF%95kljsdg/</link>
+            <guid isPermaLink="false">https://www.merinthae.com/ja/posts/jsdghdskagjad%E6%B5%8B%E8%AF%95kljsdg/</guid>
+            <pubDate>Wed, 19 Feb 2025 00:00:00 GMT</pubDate>
+            <description><![CDATA[asdhgashdgja;sdgjajhb;jaflm aghaf;dga DGAJFSDGJAKLSDJG ASDGJKLFAJDGA g...]]></description>
+            <content:encoded><![CDATA[<p>asdhgashdgja;sdgjajhb;jaflm aghaf;dga
+DGAJFSDGJAKLSDJG ASDGJKLFAJDGA
+gajfsg;jasdg</p>
+<h3>我当下的所做/所思/所想</h3>
+<h5>2025年2月16日</h5>
+<p>那人似乎<s>没明白</s>我的意思，因为他仍旧重复道：“你在整个英格兰都甭想找到更美的景色啦。不过我告诉你，你的腿脚一定得非常硬朗，肺活量也得够大才上得去。”然后他又补充道：“我看，以你的年纪来说你的身体状况还是很不错的，先生。我得说，你是完全能爬上去的，没有问题。我是说，就连我这样的，碰到天气好的时候都能上得去。”</p>
+<p>我抬头看了看那条小径，<code>确实很陡</code>，而且高低不平。</p>
+<p>“我跟你说，先生，你要是不上去看看，肯定会<code>后悔</code>的。再者说了，谁知道呢，也许再过上个一两年就<strong>太晚</strong>了呢。”—他相当粗鄙地哈哈一乐—“最好趁你还行的时候上去看看。”</p>
+<blockquote>
+<p>直到现在我<em><strong>才突然</strong></em>想到，那人当时这么说很有可能只不过是一种幽默的表达方式；也就是说，那只是一种<em>善意</em>的调侃。可我必须说，今天早上我只感觉他的表现实在是很无礼，不过也正是为了证明他那番暗示是多么愚蠢无稽，我才会赌气登上那羊肠小径的。</p>
+</blockquote>
+]]></content:encoded>
+            <author>Merinthae</author>
+        </item>
+        <item>
+            <title><![CDATA[test12345678]]></title>
+            <link>https://www.merinthae.com/ja/posts/test12345678/</link>
+            <guid isPermaLink="false">https://www.merinthae.com/ja/posts/test12345678/</guid>
+            <pubDate>Wed, 19 Feb 2025 00:00:00 GMT</pubDate>
+            <description><![CDATA[ceshiye测试呀akdjgadkjgasdg]]></description>
+            <content:encoded><![CDATA[<h1>dfsgsdfhsfdhsf</h1>
+<h2>jfsdklhjsfdkgs</h2>
+<h3>jfhsdjfhjsfdhjsadfh</h3>
+<h4>jkfhjfalkgjasdhg</h4>
+<pre><code> **asdgijas**
+ *adskgjhliasdjgds*
+ askldghjljashdgljasd
+ ~~adgka~~
+</code></pre>
+<p><code>dsjgjkadsgad</code>
+bash
+<code>djgfaekljgdasjgadsg</code>
+bash</p>
+<p>dgadsgbasfgasdgasdadsgagdsgasd</p>
+<p>dgadsgasdgadsgadsgad</p>
+<p>dgadgadgadsg
+adgadsg
+adgadgadgadsgadsgadsg</p>
+<p>adsgargsrtjtydhstdhsdthsdfhdfasgsrdfhsdfg
+fsdhsfdhsdfhfsdhsdfhsdfgseryershsdfgswrhsethsdfgreshstdfdgrsehsetrh</p>
+]]></content:encoded>
+            <author>Merinthae</author>
+        </item>
+        <item>
+            <title><![CDATA[Hello World]]></title>
+            <link>https://www.merinthae.com/ja/posts/hello-world/</link>
+            <guid isPermaLink="false">https://www.merinthae.com/ja/posts/hello-world/</guid>
+            <pubDate>Sun, 16 Feb 2025 00:00:00 GMT</pubDate>
+            <description><![CDATA[Welcome to Hexo! This is your very first post. Check documentation for...]]></description>
+            <content:encoded><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
+<h2>Quick Start</h2>
+<h3>Create a new post</h3>
+<pre><code>$ hexo new "My New Post"
+</code></pre>
+<p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p>
+<h3>Run server</h3>
+<pre><code>$ hexo server
+</code></pre>
+<p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p>
+<h3>Generate static files</h3>
+<pre><code>$ hexo generate
+</code></pre>
+<p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p>
+<h3>Deploy to remote sites</h3>
+<pre><code>$ hexo deploy
+</code></pre>
+<p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+]]></content:encoded>
+            <author>Merinthae</author>
+        </item>
+        <item>
+            <title><![CDATA[文章标题testtest]]></title>
+            <link>https://www.merinthae.com/ja/posts/%E6%96%87%E7%AB%A0%E6%A0%87%E9%A2%98testtest/</link>
+            <guid isPermaLink="false">https://www.merinthae.com/ja/posts/%E6%96%87%E7%AB%A0%E6%A0%87%E9%A2%98testtest/</guid>
+            <pubDate>Sun, 16 Feb 2025 00:00:00 GMT</pubDate>
+            <description><![CDATA[asdgafgasdg asdfgdfagadfharfdg adg fasgadfhsdfhdtghasdfrhsgdfhsdf fdhs...]]></description>
+            <content:encoded><![CDATA[<p>asdgafgasdg
+asdfgdfagadfharfdg
+adg
+fasgadfhsdfhdtghasdfrhsgdfhsdf
+fdhsdghsdghsgh
+dfsh    serfrhsfdhsdghsdfh
+n</p>
+<p><strong>rgaserghsthse</strong></p>
+<pre><code> hexo new "My New Post"
+</code></pre>
+]]></content:encoded>
+            <author>Merinthae</author>
+        </item>
+    </channel>
+</rss>
