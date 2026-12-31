@@ -52,3 +52,12 @@ for (const f of FILES) {
   await writeFile('public/img/voltaire.webp', Buffer.from(b64.replace(/\s/g, ''), 'base64'))
   console.log('decoded public/img/voltaire.webp')
 }
+
+// OG cover: Morwen's Hexo hero image (img/indexbanner.png, 27,387,968 bytes),
+// compressed to 1200x630 JPEG and stored in-repo as base64 text.
+{
+  const b64 = await readFile('scripts/og-cover.jpg.b64', 'utf8')
+  await mkdir('public/img', { recursive: true })
+  await writeFile('public/img/og-cover.jpg', Buffer.from(b64.replace(/\s/g, ''), 'base64'))
+  console.log('decoded public/img/og-cover.jpg')
+}
