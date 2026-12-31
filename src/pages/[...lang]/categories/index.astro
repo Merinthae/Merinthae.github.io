@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content'
+import { allLocales, defaultLocale } from '@/config'
+import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import Layout from '@/layouts/Layout.astro'
+
+export async function getStaticPaths() {
+  return allLocales.map(lang => ({ params: { lang: getLangRouteParam(lang) } }))
+}
+const currentLang = getLangFromLocale(Astro.currentLocale)
+const posts = (await getCollection('posts')).filter(p => !p.data.draft && (p.data.lang === currentLang || p.data.lang === ''))
+const counts = new Map<string, number>()
+for (const p of posts) {
+  const c = p.data.category || '未分类'
+  counts.set(c, (counts.get(c) ?? 0) + 1)
+}
+const prefix = currentLang === defaultLocale ? '' : `/${currentLang}`
+---
+<Layout>
+  <div class="uno-decorative-line" />
+  <ul>
+    {[...counts.entries()].map(([name, count]) => (
+      <li class="mb-5.5">
+        <a class="cjk:tracking-wide hover:c-primary" href={`${prefix}/categories/${name}/`}>{name}</a>
+        <span class="ml-2 text-3.5 opacity-70">{count}</span>
+      </li>
+    ))}
+  </ul>
+</Layout>

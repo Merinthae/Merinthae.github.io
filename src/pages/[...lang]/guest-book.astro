@@ -1,0 +1,22 @@
+---
+import Comment from '@/components/Comment/Index.astro'
+import { allLocales } from '@/config'
+import { getLangRouteParam } from '@/i18n/lang'
+import Layout from '@/layouts/Layout.astro'
+
+export async function getStaticPaths() {
+  return allLocales.map(lang => ({ params: { lang: getLangRouteParam(lang) } }))
+}
+---
+<Layout>
+  <div class="uno-decorative-line" />
+  <div class="heti">
+    <p><ruby>伊夫林·比阿特丽斯·霍尔<rt>S·G·Tallentyre</rt></ruby>，于《<ruby>伏尔泰的朋友们<rt>The Friends of Voltaire</rt></ruby>》中阐释伏尔泰的思想时写道：</p>
+    <p class="text-center" style="color:#0D5661;font-style:italic;font-size:1.6em;line-height:1.5">I disapprove of what you say, but I will defend to the death your right to say it.</p>
+    <p class="text-center"><img src="/img/voltaire.webp" alt="Voltaire" style="max-width:320px;margin:0 auto" /></p>
+    <p class="text-center" style="color:#0D5661"><strong>我不同意你的观点，但是我誓死捍卫你说话的权利。</strong></p>
+    <p>以此纪念<ruby>伏尔泰<rt>Voltaire</rt></ruby>及其自由的思想。</p>
+    <p style="color:grey">P.S. 在下于 118 年后补充道：乱打广告者的言论自由不值得捍卫，在天国的伏尔泰欣慰地笑了。</p>
+    <Comment />
+  </div>
+</Layout>
