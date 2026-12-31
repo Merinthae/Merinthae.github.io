@@ -195,6 +195,7 @@ const audio = [
 <div id="merinthae-music" transition:persist="merinthae-music">
   <link rel="stylesheet" href="/css/APlayer-1.10.1.min.css" />
   <button id="merinthae-music-toggle" type="button" aria-label="展开或收起播放器">♪</button>
+  <button id="merinthae-music-next" type="button" aria-label="下一首">⏭</button>
   <div id="merinthae-aplayer"></div>
   <script is:inline src="/js/APlayer-1.10.1.min.js"></script>
   <script is:inline define:vars={{ audio }}>
@@ -223,6 +224,55 @@ const audio = [
       document.getElementById('merinthae-music-toggle')?.addEventListener('click', () => {
         ap.setMode(ap.mode === 'mini' ? 'normal' : 'mini')
       })
+      document.getElementById('merinthae-music-next')?.addEventListener('click', () => {
+        const wasPlaying = !ap.audio.paused
+        ap.skipForward()
+        if (wasPlaying) ap.play()
+      })
+      // Draggable: press and move the player anywhere, clamped to viewport.
+      // A plain tap (<6px movement) still clicks through to play/toggle/next.
+      const box = document.getElementById('merinthae-music')
+      try {
+        const saved = JSON.parse(localStorage.getItem('merinthae-music-pos') || 'null')
+        if (saved) {
+          box.style.left = Math.min(saved.x, innerWidth - 70) + 'px'
+          box.style.top = Math.min(saved.y, innerHeight - 70) + 'px'
+          box.style.bottom = 'auto'
+        }
+      } catch {}
+      let drag = null
+      let suppressClick = false
+      box.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.aplayer-list, .aplayer-bar-wrap, .aplayer-volume-wrap')) return
+        const r = box.getBoundingClientRect()
+        drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, moved: false }
+      })
+      box.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return
+        if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return
+        drag.moved = true
+        const r = box.getBoundingClientRect()
+        const x = Math.max(4, Math.min(e.clientX - drag.dx, innerWidth - r.width - 4))
+        const y = Math.max(4, Math.min(e.clientY - drag.dy, innerHeight - r.height - 4))
+        box.style.left = x + 'px'
+        box.style.top = y + 'px'
+        box.style.bottom = 'auto'
+        e.preventDefault()
+      })
+      const endDrag = (e) => {
+        if (!drag || e.pointerId !== drag.id) return
+        if (drag.moved) {
+          suppressClick = true
+          const r = box.getBoundingClientRect()
+          try { localStorage.setItem('merinthae-music-pos', JSON.stringify({ x: r.left, y: r.top })) } catch {}
+        }
+        drag = null
+      }
+      box.addEventListener('pointerup', endDrag)
+      box.addEventListener('pointercancel', endDrag)
+      box.addEventListener('click', (e) => {
+        if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation() }
+      }, true)
       window.__merinthaePlayer = ap
     }
   </script>
@@ -235,11 +285,17 @@ const audio = [
     z-index: 90;
     width: min(19rem, calc(100vw - 2rem));
     font-family: inherit;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
+  #merinthae-music:active { cursor: grabbing; }
+  #merinthae-music .aplayer-list { touch-action: pan-y; cursor: auto; }
   #merinthae-music:has(.aplayer-narrow) { width: 3.5rem; }
-  #merinthae-music-toggle {
+  #merinthae-music-toggle,
+  #merinthae-music-next {
     position: absolute;
-    top: -0.55rem;
     right: -0.55rem;
     z-index: 2;
     width: 1.4rem;
@@ -252,6 +308,8 @@ const audio = [
     line-height: 1;
     cursor: pointer;
   }
+  #merinthae-music-toggle { top: -0.55rem; }
+  #merinthae-music-next { bottom: -0.55rem; font-size: 0.65rem; }
   #merinthae-music .aplayer.aplayer-narrow,
   #merinthae-music .aplayer.aplayer-narrow .aplayer-body,
   #merinthae-music .aplayer.aplayer-narrow .aplayer-pic {
