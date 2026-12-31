@@ -239,4 +239,12 @@
 .guest-book-intro p { text-align: left; }
 .guest-book-intro p.guest-book-memorial { text-align: center; }
 /* Safety: never let Twikoo action/emoji svg blow up if its injected CSS is late */
-#twikoo .tk-submit-action-icon svg, #twikoo .tk-action-icon svg, #twikoo .tk-icon svg { width: 1.25rem; height: 1.25rem; max-width: 1.25rem; }
+#twikoo .tk-submit-action-icon svg { width: 1.25rem; height: 1.25rem; max-width: 1.25rem; }
+/* Comment list toolbar/actions: champhoon values (Layout.css) + small grey icons like his Twikoo 1.7 */
+#twikoo .tk-comments-sort { color: oklch(var(--un-preset-theme-colors-secondary) / .8); font-size: .75rem; }
+#twikoo .tk-sort-item { cursor: pointer; color: oklch(var(--un-preset-theme-colors-secondary) / .7); }
+#twikoo .tk-sort-item:hover { color: oklch(var(--un-preset-theme-colors-primary)); }
+#twikoo .tk-comments-search .tk-input__inner { border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / .25); border-radius: .25rem; padding: .25rem .625rem; font-size: .75rem; }
+#twikoo .tk-actions button { color: oklch(var(--un-preset-theme-colors-secondary) / .6); }
+#twikoo .tk-actions button:hover { color: oklch(var(--un-preset-theme-colors-primary)); }
+#twikoo .tk-comments-sort svg, #twikoo .tk-action-icon svg, #twikoo .tk-icon svg, #twikoo .tk-actions svg { width: 1rem; height: 1rem; max-width: 1rem; color: oklch(var(--un-preset-theme-colors-secondary) / .7); }

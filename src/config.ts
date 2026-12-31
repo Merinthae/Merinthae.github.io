@@ -32,25 +32,25 @@ export const themeConfig: ThemeConfig = {
       // primary color
       // used for title, hover, etc
       // oklch color picker: https://oklch.com/
-      primary: 'oklch(41.7% 0.068 210.6)',
+      primary: 'oklch(41.71% 0.068 210.61)',
       // secondary color
       // used for post text
-      secondary: 'oklch(35% 0.03 210)',
+      secondary: 'oklch(38% 0.012 210)',
       // background color
-      background: 'oklch(96.6% 0.007 208.8)',
+      background: 'oklch(96.5% 0.006 210)',
       // highlight color
       // used for navbar, selected text, etc
-      highlight: 'oklch(91.3% 0.053 91.8 / 0.7)', // rgba(255,235,0,0.5)
+      highlight: 'oklch(83% 0.14 85 / 0.35)', // rgba(255,235,0,0.5)
     },
     dark: {
       // primary color
-      primary: 'oklch(67% 0.102 210.2)',
+      primary: 'oklch(67% 0.1022 210.18)',
       // secondary color
-      secondary: 'oklch(82% 0.02 210)',
+      secondary: 'oklch(78% 0.012 210)',
       // background color
-      background: 'oklch(21% 0.012 205.7)',
+      background: 'oklch(21% 0.012 210)',
       // highlight color
-      highlight: 'oklch(36.1% 0.039 93.7 / 0.7)', // rgba(255,235,0,0.2)
+      highlight: 'oklch(76% 0.13 80 / 0.25)', // rgba(255,235,0,0.2)
     },
   },
   // COLOR SETTINGS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> END
