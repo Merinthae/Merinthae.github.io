@@ -1,7 +1,10 @@
 ---
 const twikooCSS = ''
-const twikooJS = 'https://cdn.jsdelivr.net/npm/twikoo@2.0.23/dist/twikoo.all.min.js'
 import { allLocales, base, defaultLocale, themeConfig } from '@/config'
+// Self-hosted (fetched at build time by scripts/fetch-assets.mjs): same-origin
+// reuse of the page connection + immutable cache, like champhoon's bundled
+// /_astro/twikoo.*.js, instead of a cross-origin jsDelivr fetch per visit.
+const twikooJS = `${base}/js/twikoo-2.0.23.all.min.js`
 import { twikooLocaleMap } from '@/i18n/config'
 
 const { envId = '' } = themeConfig.comment.twikoo ?? {}
@@ -36,8 +39,10 @@ const twikooConfig = {
 </div>
 
 <!-- Twikoo Script >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> -->
+<link rel="preconnect" href={new URL(envId).origin} />
 <script
   is:inline
+  defer
   src={twikooJS}
 ></script>
 
@@ -84,6 +89,13 @@ function setupTwikoo() {
     return
   }
 
+  // External script is deferred; if it has not executed yet, wait for it.
+  if (typeof twikoo === 'undefined') {
+    document.querySelector('script[src*="twikoo-2.0.23"]')
+      ?.addEventListener('load', setupTwikoo, { once: true })
+    return
+  }
+
   try {
     const config = JSON.parse(twikooWrapper.dataset.config)
     const { envId, path, lang } = config
@@ -126,7 +138,7 @@ function lazySetupTwikoo() {
       twikooObserver?.disconnect()
       twikooObserver = null
     }
-  }, { rootMargin: '500px' })
+  }, { rootMargin: '1500px' })
 
   twikooObserver.observe(twikooWrapper)
 }

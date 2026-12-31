@@ -2,5 +2,13 @@
   "buildCommand": "node scripts/fetch-assets.mjs && ./node_modules/.bin/astro build",
   "outputDirectory": "dist",
   "framework": "astro",
-  "installCommand": "pnpm install --no-frozen-lockfile"
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "headers": [
+    {
+      "source": "/js/twikoo-2.0.23.all.min.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
 }
