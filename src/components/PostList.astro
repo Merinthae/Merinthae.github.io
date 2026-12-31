@@ -3,7 +3,7 @@ import type { Language } from '@/i18n/config'
 import type { Post } from '@/types'
 import PinIcon from '@/assets/icons/pin-icon.svg'
 import PostDate from '@/components/PostDate.astro'
-import { getPostPath } from '@/i18n/path'
+import { getLocalizedPath, getPostPath } from '@/i18n/path'
 import { getPostDescription } from '@/utils/description'
 import { isHomePage } from '@/utils/page'
 
@@ -60,6 +60,8 @@ const isHome = isHomePage(Astro.url.pathname)
           <PostDate
             date={post.data.published}
             minutes={post.remarkPluginFrontmatter.minutes}
+            category={post.data.category || '未分类'}
+            categoryHref={getLocalizedPath(`/categories/${post.data.category || '未分类'}/`, lang)}
           />
         </div>
 
@@ -68,6 +70,8 @@ const isHome = isHomePage(Astro.url.pathname)
           <PostDate
             date={post.data.published}
             minutes={post.remarkPluginFrontmatter.minutes}
+            category={post.data.category || '未分类'}
+            categoryHref={getLocalizedPath(`/categories/${post.data.category || '未分类'}/`, lang)}
           />
         </div>
 

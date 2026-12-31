@@ -1,4 +1,4 @@
-import { mkdir, writeFile, access } from 'node:fs/promises'
+import { mkdir, writeFile, access, readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 const THEME='https://raw.githubusercontent.com/radishzzz/astro-theme-retypeset/7dfbcc8adb17994ac7aa6b0a757311ddb82bf33f/'
 const SPECIAL={
@@ -31,4 +31,13 @@ for (const f of FILES) {
   pngs.forEach((buf,i)=>{ const e=Buffer.alloc(16); const size=[16,32,48][i]; e[0]=size; e[1]=size; e.writeUInt16LE(1,4); e.writeUInt16LE(32,6); e.writeUInt32LE(buf.length,8); e.writeUInt32LE(offset,12); offset+=buf.length; entries.push(e) })
   await writeFile('public/favicon.ico', Buffer.concat([header,...entries,...pngs]))
   console.log('generated favicons')
+}
+
+// Voltaire portrait: stored in-repo as base64 text (binary assets are not pushed),
+// decoded to a local file so the guestbook never hotlinks champhoon's CDN.
+{
+  const b64 = await readFile('scripts/voltaire.webp.b64', 'utf8')
+  await mkdir('public/img', { recursive: true })
+  await writeFile('public/img/voltaire.webp', Buffer.from(b64.replace(/\s/g, ''), 'base64'))
+  console.log('decoded public/img/voltaire.webp')
 }

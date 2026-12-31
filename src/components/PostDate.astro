@@ -1,7 +1,7 @@
 ---
 import type { ThemeConfig } from '@/types'
 import { themeConfig } from '@/config'
-import { isPostPage } from '@/utils/page'
+import { getPageInfo, isPostPage } from '@/utils/page'
 
 type DateFormat = ThemeConfig['global']['dateFormat']
 
@@ -9,9 +9,13 @@ interface Props {
   date: Date
   updatedDate?: Date
   minutes: number
+  category?: string
+  categoryHref?: string
 }
 
-const { date, updatedDate, minutes } = Astro.props
+const { date, updatedDate, minutes, category, categoryHref } = Astro.props
+const { currentLang } = getPageInfo(Astro.url.pathname)
+const minutesLabel = currentLang === 'en' ? `${minutes} min` : currentLang === 'ja' ? `${minutes} 分` : `${minutes} 分钟`
 const { dateFormat: format } = themeConfig.global
 const isPost = isPostPage(Astro.url.pathname)
 const timeSpacingClass = isPost ? 'ml-1.75' : 'ml-1.5'
@@ -74,7 +78,18 @@ function formatDate(date: Date, format: DateFormat) {
   </time>
 )}
 
+<!-- category -->
+{category && (
+  <>
+    <span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
+    <span class="ml-1.5">
+      <a href={categoryHref} class="hover:c-primary transition-colors no-heti no-underline text-inherit">{category}</a>
+    </span>
+  </>
+)}
+
 <!-- reading time -->
-<span class={timeSpacingClass}>
-  {minutes} min
+<span class="ml-1.5 select-none text-secondary/35" aria-hidden="true">/</span>
+<span class="ml-1.5">
+  {minutesLabel}
 </span>

@@ -213,13 +213,13 @@
 #twikoo .tk-input__count,
 #twikoo .tk-extras,
 #twikoo .tk-footer { display: none !important; }
-#twikoo .tk-meta-input { border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / .25); border-radius: .5rem; overflow: hidden; }
+#twikoo .tk-meta-input { border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / .25); border-radius: .25rem; overflow: hidden; }
 #twikoo .tk-meta-input .tk-input + .tk-input { margin: 0; }
 #twikoo .tk-meta-input > * { border: none; background: transparent; }
-#twikoo .tk-input-group__prepend { border: none; background: transparent; padding: 0 .75rem; font-size: .875rem; font-family: inherit; color: oklch(var(--un-preset-theme-colors-secondary)); }
-#twikoo .tk-meta-input .tk-input__inner { border: none; margin: .125rem 0; padding: 0; font-size: .875rem; font-family: inherit; background: transparent; color: oklch(var(--un-preset-theme-colors-secondary)); }
+#twikoo .tk-input-group__prepend { border: none; background: transparent; padding: 0 .75rem; font-size: .75rem; font-family: inherit; color: oklch(var(--un-preset-theme-colors-secondary)); }
+#twikoo .tk-meta-input .tk-input__inner { border: none; margin: .125rem 0; padding: 0; font-size: .75rem; font-family: inherit; background: transparent; color: oklch(var(--un-preset-theme-colors-secondary)); }
 #twikoo .tk-meta-input .tk-input__inner::placeholder { color: oklch(var(--un-preset-theme-colors-secondary) / .35); }
-#twikoo .tk-textarea__inner, #twikoo .tk-textarea .tk-input__inner { border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / .25); border-radius: .5rem; background: transparent; padding: .5rem .75rem; line-height: 1.5rem; font-family: inherit; color: oklch(var(--un-preset-theme-colors-secondary)); min-height: 7rem; }
+#twikoo .tk-textarea__inner, #twikoo .tk-textarea .tk-input__inner { border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / .25); border-radius: .25rem; background: transparent; padding: .5rem .75rem; line-height: 1.5rem; font-size: .875rem; font-family: inherit; color: oklch(var(--un-preset-theme-colors-secondary)); }
 #twikoo .tk-textarea__inner::placeholder { color: oklch(var(--un-preset-theme-colors-secondary) / .35); }
 #twikoo .tk-cancel, #twikoo .tk-preview { border: 1px solid oklch(var(--un-preset-theme-colors-secondary) / .25); background: transparent; font-weight: 400; font-family: inherit; border-radius: .375rem; }
 #twikoo .tk-send { background: oklch(var(--un-preset-theme-colors-primary)); font-weight: 400; font-family: inherit; border: none; border-radius: .375rem; }
@@ -230,3 +230,11 @@
 #twikoo .tk-comments-container .tk-avatar, #twikoo .tk-comments-container .tk-avatar-img { width: 3rem; height: 3rem; }
 #twikoo .tk-tag, #twikoo .tk-tag-blue, #twikoo .tk-tag-green { border: 1px solid oklch(var(--un-preset-theme-colors-primary) / .3); background: oklch(var(--un-preset-theme-colors-primary) / .1); color: oklch(var(--un-preset-theme-colors-primary)); border-radius: .25rem; }
 #twikoo .tk-sort-item.__active { color: oklch(var(--un-preset-theme-colors-primary)); font-weight: 600; }
+#twikoo .tk-meta-input .tk-input { height: 2.375rem; min-height: 0; align-items: center; }
+#twikoo .tk-meta-input .tk-input-group__prepend { line-height: 1rem; }
+
+/* Guestbook intro: left-aligned like champhoon; justify stretches the ruby
+   attribution line with huge gaps, and en/ja would otherwise stay centered.
+   Only the memorial line stays centered. */
+.guest-book-intro p { text-align: left; }
+.guest-book-intro p.guest-book-memorial { text-align: center; }
