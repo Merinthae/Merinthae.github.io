@@ -138,8 +138,7 @@ const pageImage = postSlug
   // Condition: theme config || system preference || browser capability
   function initMotionPref(doc = document) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const supportsViewTransitions = 'startViewTransition' in doc
-    const shouldReduceMotion = reduceMotion || prefersReducedMotion || !supportsViewTransitions
+    const shouldReduceMotion = reduceMotion || prefersReducedMotion
 
     doc.documentElement.classList.toggle('reduce-motion', shouldReduceMotion)
   }
