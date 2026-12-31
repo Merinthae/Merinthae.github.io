@@ -95,10 +95,3 @@ html.dark .code-copy-button.copied {
 html[lang^='zh'].font-serif, html[lang^='zh'] .heti {
   font-family: 'Noto Serif', 'Noto Serif SC', 'Noto Serif JP', 'EarlySummer', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 }
-
-/* Chinese sidebar site title only (Morwen): Noto Serif SC bold.
-   Navigation and ja/en titles keep EarlySummer / Snell-Black. */
-html[lang^='zh'] #site-title-link {
-  font-family: 'Noto Serif SC', 'Noto Serif', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-  font-weight: 700;
-}
