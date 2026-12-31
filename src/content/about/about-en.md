@@ -2,9 +2,7 @@
 lang: en
 ---
 
-> In the vastness of space and the immensity of time, it is a joy to share a planet and an epoch with you.
->
-> — Carl Edward Sagan
+<blockquote><div class="font-title">In the vastness of space and the immensity of time, it is a joy to share a planet and an epoch with you.</div><div class="font-title text-right">Carl Edward Sagan</div></blockquote>
 
 欢迎，偶然踏足的好奇者。
 
