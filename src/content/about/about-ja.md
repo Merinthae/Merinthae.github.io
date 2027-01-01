@@ -18,7 +18,7 @@ lang: ja
 
 - 邮箱：[info@merinthae.com](mailto:info@merinthae.com)
 - Steam：[Merinthae](https://steamcommunity.com/profiles/76561199188888579)
-- Mastodon：<a rel="me" href="https://mastodon.social/@merinthae">@merinthae@mastodon.social</a>
+- Mastodon：<a rel="me" href="https://mastodon.social/@merinthae">@merinthae (mastodon.social)</a>
 - WhatsApp：![WhatsApp 二维码](/img/whatsapp.jpg)
 
 ## 著作権について
