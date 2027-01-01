@@ -12,7 +12,7 @@ const year = Number(startYear) === currentYear
   : `${startYear}-${currentYear}`
 
 const currentLang = getLangFromPath(Astro.url.pathname)
-const socialLinks = links.map(({ name, url }) => {
+const socialLinks = links.map(({ name, url, rel }) => {
   const isRSS = url === '/atom.xml' || url === '/rss.xml'
   const isEmail = /^[\w.-]+@[\w.-]+\.[a-z]{2,}$/i.test(url)
 
@@ -44,7 +44,7 @@ const socialLinks = links.map(({ name, url }) => {
     name,
     'href': url,
     'target': '_blank',
-    'rel': 'noopener noreferrer',
+    'rel': rel ? `${rel} noopener noreferrer` : 'noopener noreferrer',
     'data-umami-event': 'outbound-link-click',
     'data-umami-event-url': url,
   }

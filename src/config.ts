@@ -163,6 +163,7 @@ export const themeConfig: ThemeConfig = {
     links: [
       { name: 'Email', url: 'info@merinthae.com' },
       { name: 'Steam', url: 'https://steamcommunity.com/profiles/76561199188888579' },
+      { name: 'Mastodon', url: 'https://mastodon.social/@merinthae', rel: 'me' },
       { name: 'WhatsApp', url: '/img/whatsapp.jpg' },
     ],
     // year of website start

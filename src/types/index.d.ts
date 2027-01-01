@@ -85,6 +85,7 @@ export interface ThemeConfig {
     links: {
       name: string
       url: string
+      rel?: string
     }[]
     startYear: number
   }
