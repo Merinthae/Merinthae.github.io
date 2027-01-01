@@ -140,7 +140,7 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
       <!-- Tag List -->
       {post.data.tags?.length > 0 && (
         <div class="mt-12.6 uno-decorative-line" />
-        <div class="c-primary block font-time mb-10.5" id="post-tags">
+        <div class:list={['c-primary block font-time', (prevPost || nextPost) ? 'mb-7' : 'mb-10.5']} id="post-tags">
           {post.data.tags.map((tag, index) => (
             <>
               {index > 0 && <span class="ml-1.75 select-none text-secondary/35" aria-hidden="true">/</span>}
