@@ -7,6 +7,7 @@ const SPECIAL={
  'public/img/whatsapp.jpg':'https://www.merinthae.com/img/whatsapp.jpg',
  'public/fonts/NotoSerifSC-400.woff2':'https://cdn.jsdelivr.net/fontsource/fonts/noto-serif-sc@latest/chinese-simplified-400-normal.woff2',
  'public/fonts/NotoSerifSC-700.woff2':'https://cdn.jsdelivr.net/fontsource/fonts/noto-serif-sc@latest/chinese-simplified-700-normal.woff2',
+ 'public/fonts/NotoSerifJP-400.woff2':'https://cdn.jsdelivr.net/fontsource/fonts/noto-serif-jp@latest/japanese-400-normal.woff2',
  'public/fonts/NotoSerif-VF.woff2':'https://cdn.jsdelivr.net/fontsource/fonts/noto-serif:vf@latest/latin-wght-normal.woff2',
  'public/fonts/NotoSerif-Italic-VF.woff2':'https://cdn.jsdelivr.net/fontsource/fonts/noto-serif:vf@latest/latin-wght-italic.woff2',
  'public/fonts/NotoSerif-latin-ext-400.woff2':'https://cdn.jsdelivr.net/fontsource/fonts/noto-serif@latest/latin-ext-400-normal.woff2',
