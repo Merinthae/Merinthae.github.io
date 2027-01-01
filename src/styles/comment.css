@@ -238,8 +238,8 @@
    `.heti :where(p...):is(:lang(zh),:lang(ja),:lang(ko))` (0,2,0) — plain
    `.guest-book-intro p` (0,1,1) lost in zh/ja while en (no cjk rule) was fine.
    Only the memorial line stays centered. */
-.heti .guest-book-intro p { text-align: left; }
-.heti .guest-book-intro p.guest-book-memorial { text-align: center; }
+.heti .guest-book-intro p { text-align: left !important; text-justify: auto; }
+.heti .guest-book-intro p.guest-book-memorial { text-align: center !important; }
 /* Safety: never let Twikoo action/emoji svg blow up if its injected CSS is late */
 #twikoo .tk-submit-action-icon svg { width: 1.25rem; height: 1.25rem; max-width: 1.25rem; }
 /* Comment list toolbar/actions: champhoon values (Layout.css) + small grey icons like his Twikoo 1.7 */
