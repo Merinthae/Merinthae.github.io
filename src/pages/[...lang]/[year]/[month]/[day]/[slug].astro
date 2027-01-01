@@ -53,27 +53,41 @@ export async function getStaticPaths() {
   }
   // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-  return allLocales.flatMap(lang => posts
-    // Show drafts in dev mode only
-    .filter(post => import.meta.env.DEV || !post.data.draft)
-    // Match current language or universal posts
-    .filter(post => post.data.lang === lang || post.data.lang === '')
-    .map((post) => {
+  return allLocales.flatMap((lang) => {
+    const langPosts = posts
+      // Show drafts in dev mode only
+      .filter(post => import.meta.env.DEV || !post.data.draft)
+      // Match current language or universal posts
+      .filter(post => post.data.lang === lang || post.data.lang === '')
+      .sort((a, b) => a.data.published.valueOf() - b.data.published.valueOf())
+    const toNav = (post?: CollectionEntry<'posts'>) => post && {
+      title: post.data.title,
+      href: getLocalizedPath(`/${post.data.published.getUTCFullYear()}/${String(post.data.published.getUTCMonth() + 1).padStart(2, '0')}/${String(post.data.published.getUTCDate()).padStart(2, '0')}/${post.data.abbrlink || post.id}/`, lang),
+    }
+    return langPosts.map((post, index) => {
       const slug = post.data.abbrlink || post.id
       return {
         params: { lang: getLangRouteParam(lang), year: String(post.data.published.getUTCFullYear()), month: String(post.data.published.getUTCMonth() + 1).padStart(2, '0'), day: String(post.data.published.getUTCDate()).padStart(2, '0'), slug },
-        props: { post, supportedLangs: slugToLangs[slug] },
+        props: { post, supportedLangs: slugToLangs[slug], prevPost: toNav(langPosts[index - 1]), nextPost: toNav(langPosts[index + 1]) },
       }
-    }),
-  )
+    })
+  })
 }
 
+interface NavPost { title: string, href: string }
 interface Props {
   post: CollectionEntry<'posts'>
   supportedLangs: Language[]
+  prevPost?: NavPost
+  nextPost?: NavPost
 }
 
-const { post, supportedLangs } = Astro.props
+const { post, supportedLangs, prevPost, nextPost } = Astro.props
+const navLabels = {
+  zh: { prev: '上一篇', next: '下一篇' },
+  en: { prev: 'Previous', next: 'Next' },
+  ja: { prev: '前の記事', next: '次の記事' },
+}
 const currentLang = getLangFromLocale(Astro.currentLocale)
 const slug = post.data.abbrlink || post.id
 const description = getPostDescription(post, 'meta')
@@ -126,7 +140,7 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
       <!-- Tag List -->
       {post.data.tags?.length > 0 && (
         <div class="mt-12.6 uno-decorative-line" />
-        <div class="c-primary block font-time mb-10.5" id="post-tags">
+        <div class:list={['c-primary block font-time', (prevPost || nextPost) ? 'mb-7' : 'mb-10.5']} id="post-tags">
           {post.data.tags.map((tag, index) => (
             <>
               {index > 0 && <span class="ml-1.75 select-none text-secondary/35" aria-hidden="true">/</span>}
@@ -136,6 +150,37 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
             </>
           ))}
         </div>
+      )}
+      <!-- Prev / Next -->
+      {(prevPost || nextPost) && (
+        <nav
+          class="no-heti mb-10.5 grid grid-cols-2"
+          style="font-family:'Noto Serif','Noto Serif SC','Noto Serif JP','EarlySummer',ui-serif,Georgia,Cambria,'Times New Roman',Times,serif"
+          aria-label="Post navigation"
+        >
+          <div class="pr-4">
+            {prevPost && (
+              <a href={prevPost.href} class="group block no-underline">
+                <span class="flex items-center gap-1.2 text-3 leading-none c-secondary/70 transition-colors group-hover:c-secondary">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 transition-transform group-hover:-translate-x-0.5"><path d="m11 17-5-5 5-5" /><path d="m18 17-5-5 5-5" /></svg>
+                  <span class="leading-none">{navLabels[currentLang].prev}</span>
+                </span>
+                <span class="mt-2 block text-3.6 font-medium leading-snug c-secondary transition-colors group-hover:c-primary">{prevPost.title}</span>
+              </a>
+            )}
+          </div>
+          <div class="border-l border-secondary/15 pl-4 text-right">
+            {nextPost && (
+              <a href={nextPost.href} class="group block no-underline">
+                <span class="flex items-center justify-end gap-1.2 text-3 leading-none c-secondary/70 transition-colors group-hover:c-secondary">
+                  <span class="leading-none">{navLabels[currentLang].next}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-0.5"><path d="m6 17 5-5-5-5" /><path d="m13 17 5-5-5-5" /></svg>
+                </span>
+                <span class="mt-2 block text-3.6 font-medium leading-snug c-secondary transition-colors group-hover:c-primary">{nextPost.title}</span>
+              </a>
+            )}
+          </div>
+        </nav>
       )}
       <!-- Comment -->
       <Comment />

@@ -50,6 +50,7 @@ const SubtitleTag = isPost ? 'div' : 'h2'
       class:list={[
         'text-3.5 c-secondary font-navbar lg:text-4',
         'w-75% lg:w-full',
+        isPost && 'hidden lg:block',
       ]}
     >
       {headerSubtitle}

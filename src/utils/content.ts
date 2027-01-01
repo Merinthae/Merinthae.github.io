@@ -146,11 +146,7 @@ async function _getPostsByYear(lang?: Language): Promise<Map<number, Post[]>> {
 
   // Sort posts within each year by date
   yearMap.forEach((yearPosts) => {
-    yearPosts.sort((a, b) => {
-      const aDate = a.data.published
-      const bDate = b.data.published
-      return bDate.getMonth() - aDate.getMonth() || bDate.getDate() - aDate.getDate()
-    })
+    yearPosts.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
   })
 
   return new Map([...yearMap.entries()].sort((a, b) => b[0] - a[0]))
